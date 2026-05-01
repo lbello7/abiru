@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · Abiru</title>
+<meta name="description" content="About Abiru — a delivery platform for the FCA new Targeted Support permission, built and operated by Lukman Bello.">
+<meta name="author" content="Lukman Bello">
+<meta property="og:title" content="About · Abiru">
+<meta property="og:description" content="About Abiru — a delivery platform for the FCA new Targeted Support permission, built and operated by Lukman Bello.">
+<meta property="og:url" content="https://abiru.ai/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abiru">
+<meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://abiru.ai/about/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2712%27 fill=%27%230F1419%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2744%27 font-weight=%27600%27 fill=%27%23C4983B%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-style=%27italic%27%3EA%3C/text%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap');
+:root { --ob:#0F1419; --iv:#F7F5F0; --cr:#EDE9E0; --au:#C4983B; --au-dim:#9E7B30; --g5:#6B7280; --g6:#4B5563; --g7:#374151; --sf:'Cormorant Garamond',Georgia,serif; --sn:'DM Sans',-apple-system,sans-serif; --mo:'JetBrains Mono','SF Mono',monospace; }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--iv); color:var(--g7); font-family:var(--sn); font-size:16px; line-height:1.7; min-height:100vh; padding:32px 24px 80px; -webkit-font-smoothing:antialiased; }
+.container { max-width:640px; margin:0 auto; }
+header.top { display:flex; justify-content:space-between; align-items:center; padding-bottom:24px; margin-bottom:36px; border-bottom:1px solid var(--cr); }
+.brand { font-family:var(--mo); font-size:13px; letter-spacing:0.18em; color:var(--ob); text-decoration:none; font-weight:500; }
+.brand .mark { color:var(--au); }
+.back { font-family:var(--mo); font-size:11px; letter-spacing:0.1em; color:var(--g5); text-decoration:none; text-transform:uppercase; }
+.back:hover { color:var(--au); }
+main h1 { font-family:var(--sf); font-size:44px; font-weight:500; font-style:italic; color:var(--ob); letter-spacing:-0.01em; line-height:1.15; margin-bottom:24px; }
+main h2 { font-family:var(--sf); font-size:24px; font-weight:500; color:var(--ob); margin-top:36px; margin-bottom:12px; }
+main p { margin-bottom:16px; color:var(--g6); }
+main ul, main ol { margin-bottom:16px; padding-left:22px; }
+main li { margin-bottom:6px; color:var(--g6); }
+main a { color:var(--au-dim); text-decoration:underline; text-underline-offset:2px; }
+main a:hover { color:var(--au); }
+main strong { color:var(--ob); font-weight:600; }
+.lede { font-family:var(--sf); font-size:21px; font-style:italic; color:var(--g6); margin-bottom:28px; line-height:1.5; }
+.meta-block { font-family:var(--mo); font-size:12px; color:var(--g5); letter-spacing:0.04em; margin:12px 0 28px; padding:14px 16px; background:var(--cr); border-radius:3px; }
+.meta-block strong { color:var(--ob); font-weight:600; }
+footer.bot { max-width:640px; margin:80px auto 0; padding-top:24px; border-top:1px solid var(--cr); text-align:center; font-family:var(--mo); font-size:11px; letter-spacing:0.15em; color:var(--g5); text-transform:lowercase; }
+footer.bot a { color:inherit; text-decoration:none; transition:color 200ms; }
+footer.bot a:hover { color:var(--au); }
+footer.bot .sep { color:var(--au-dim); margin:0 8px; }
+@media (max-width:640px) { body { padding:24px 18px 60px; } main h1 { font-size:34px; } main h2 { font-size:21px; } main p { font-size:15.5px; } .lede { font-size:18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header class="top">
+<a href="/" class="brand">ABIRU<span class="mark"> §</span></a>
+<a href="/" class="back">← Home</a>
+</header>
+<main>
+
+<h1>About Abiru</h1>
+<p class="lede">Abiru is a delivery platform for the FCA's new Targeted Support permission, which came into force on 6 April 2026 (PS25/22).</p>
+
+<p>Under the permission, an authorised firm can suggest a specific course of action to a group of customers who share a common situation — neither generic guidance nor fully regulated advice, but a third class of customer interaction narrowly defined by the regulator. Abiru is the technology that lets a firm deliver that interaction safely, at scale, and with a regulator-defensible record of every output.</p>
+
+<h2>What it does</h2>
+<p>The platform sits between a regulated firm and the AI it deploys to clients. Every model output is checked against the firm's regulatory rules before it reaches a customer. Every interaction is logged in a tamper-evident audit trail. Every user is constrained by the role they are permitted to hold. The system is designed so that any output is supervisable by the firm's compliance function and defensible to a regulator at any time.</p>
+
+<h2>Who runs Abiru</h2>
+<p>Abiru is built and operated by <strong>Lukman Bello</strong>, an AI engineer and financial services consultant based in London. Five years in UK regulated financial services through Avantage Reply (Reply Group's Pan-European financial-services consultancy), with engagements at Santander CIB (CEO Office, with direct PRA and FCA engagement), Brown Shipley (Solvent Exit Plan lead under PRA PS5/24), Rothschild & Co (KYC and AML remediation), and Mizuho International (recovery planning). Loughborough University, BSc Economics with Politics.</p>
+
+<h2>Status</h2>
+<p>Production-deployed as of April 2026. The first wave of FCA Targeted Support permissions is being granted; Royal London and Vanguard are through the initial cohort. Abiru is a working delivery layer rather than a concept. Live infrastructure runs on Hetzner Cloud, behind Cloudflare, with Caddy as the application server.</p>
+
+<h2>Get in touch</h2>
+<p>For press, partnerships, or product enquiries, email <a href="mailto:lukmanbello7@gmail.com">lukmanbello7@gmail.com</a>, or see <a href="/contact/">contact</a> for more options.</p>
+
+</main>
+</div>
+<footer class="bot">
+<a href="/about/">about</a><span class="sep">§</span><a href="/contact/">contact</a><span class="sep">§</span><a href="/privacy/">privacy</a><span class="sep">§</span>abiru.ai
+</footer>
+<script src="/abiru-tracker.js" defer></script>
+</body>
+</html>

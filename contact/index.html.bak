@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact · Abiru</title>
+<meta name="description" content="Contact Abiru — email, phone, and location for the FCA Targeted Support delivery platform.">
+<meta name="author" content="Lukman Bello">
+<meta property="og:title" content="Contact · Abiru">
+<meta property="og:description" content="Contact Abiru — email, phone, and location for the FCA Targeted Support delivery platform.">
+<meta property="og:url" content="https://abiru.ai/contact/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abiru">
+<meta property="og:locale" content="en_GB">
+<link rel="canonical" href="https://abiru.ai/contact/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2712%27 fill=%27%230F1419%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2744%27 font-weight=%27600%27 fill=%27%23C4983B%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-style=%27italic%27%3EA%3C/text%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap');
+:root { --ob:#0F1419; --iv:#F7F5F0; --cr:#EDE9E0; --au:#C4983B; --au-dim:#9E7B30; --g5:#6B7280; --g6:#4B5563; --g7:#374151; --sf:'Cormorant Garamond',Georgia,serif; --sn:'DM Sans',-apple-system,sans-serif; --mo:'JetBrains Mono','SF Mono',monospace; }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--iv); color:var(--g7); font-family:var(--sn); font-size:16px; line-height:1.7; min-height:100vh; padding:32px 24px 80px; -webkit-font-smoothing:antialiased; }
+.container { max-width:640px; margin:0 auto; }
+header.top { display:flex; justify-content:space-between; align-items:center; padding-bottom:24px; margin-bottom:36px; border-bottom:1px solid var(--cr); }
+.brand { font-family:var(--mo); font-size:13px; letter-spacing:0.18em; color:var(--ob); text-decoration:none; font-weight:500; }
+.brand .mark { color:var(--au); }
+.back { font-family:var(--mo); font-size:11px; letter-spacing:0.1em; color:var(--g5); text-decoration:none; text-transform:uppercase; }
+.back:hover { color:var(--au); }
+main h1 { font-family:var(--sf); font-size:44px; font-weight:500; font-style:italic; color:var(--ob); letter-spacing:-0.01em; line-height:1.15; margin-bottom:24px; }
+main h2 { font-family:var(--sf); font-size:24px; font-weight:500; color:var(--ob); margin-top:36px; margin-bottom:12px; }
+main p { margin-bottom:16px; color:var(--g6); }
+main ul, main ol { margin-bottom:16px; padding-left:22px; }
+main li { margin-bottom:6px; color:var(--g6); }
+main a { color:var(--au-dim); text-decoration:underline; text-underline-offset:2px; }
+main a:hover { color:var(--au); }
+main strong { color:var(--ob); font-weight:600; }
+.lede { font-family:var(--sf); font-size:21px; font-style:italic; color:var(--g6); margin-bottom:28px; line-height:1.5; }
+.meta-block { font-family:var(--mo); font-size:12px; color:var(--g5); letter-spacing:0.04em; margin:12px 0 28px; padding:14px 16px; background:var(--cr); border-radius:3px; }
+.meta-block strong { color:var(--ob); font-weight:600; }
+footer.bot { max-width:640px; margin:80px auto 0; padding-top:24px; border-top:1px solid var(--cr); text-align:center; font-family:var(--mo); font-size:11px; letter-spacing:0.15em; color:var(--g5); text-transform:lowercase; }
+footer.bot a { color:inherit; text-decoration:none; transition:color 200ms; }
+footer.bot a:hover { color:var(--au); }
+footer.bot .sep { color:var(--au-dim); margin:0 8px; }
+@media (max-width:640px) { body { padding:24px 18px 60px; } main h1 { font-size:34px; } main h2 { font-size:21px; } main p { font-size:15.5px; } .lede { font-size:18px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<header class="top">
+<a href="/" class="brand">ABIRU<span class="mark"> §</span></a>
+<a href="/" class="back">← Home</a>
+</header>
+<main>
+
+<h1>Contact</h1>
+<p class="lede">Get in touch about Abiru — the FCA Targeted Support delivery platform.</p>
+
+<h2>Email</h2>
+<p><a href="mailto:lukmanbello7@gmail.com">lukmanbello7@gmail.com</a></p>
+
+<h2>Phone</h2>
+<p>+44 (0)7450 241 872</p>
+
+<h2>Location</h2>
+<p>London, United Kingdom</p>
+
+<h2>Founder</h2>
+<p><strong>Lukman Bello</strong> — AI engineer and financial services consultant. See <a href="/about/">about</a> for background.</p>
+
+<h2>Press &amp; partnerships</h2>
+<p>Email above. Replies typically within one working day.</p>
+
+<h2>Security disclosures</h2>
+<p>For responsible disclosure of security issues, please see <a href="/.well-known/security.txt">security.txt</a>.</p>
+
+</main>
+</div>
+<footer class="bot">
+<a href="/about/">about</a><span class="sep">§</span><a href="/contact/">contact</a><span class="sep">§</span><a href="/privacy/">privacy</a><span class="sep">§</span>abiru.ai
+</footer>
+<script src="/abiru-tracker.js" defer></script>
+</body>
+</html>

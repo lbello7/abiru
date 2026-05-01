@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /ow/
+Disallow: /qasim/
+Disallow: /abiru-tracker.js
+Disallow: /abiru-tracker.gif
+
+Sitemap: https://abiru.ai/sitemap.xml
