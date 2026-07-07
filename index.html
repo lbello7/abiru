@@ -28,310 +28,567 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F1419'/><text x='50' y='66' font-size='44' font-weight='600' fill='%23C4983B' text-anchor='middle' font-family='Georgia,serif' font-style='italic'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ob: #0F1419;
-  --iv: #F7F5F0;
-  --ww: #FFFDF8;
-  --cr: #EDE9E0;
-  --cr-2: #E3DECF;
-  --au: #C4983B;
-  --al: #D9B665;
-  --au-dim: #9E7B30;
-  --g5: #6B7280;
-  --g6: #4B5563;
-  --g7: #374151;
+  --ob: #0F1419; --ob-2: #0B0F15;
+  --iv: #F7F5F0; --ww: #FFFDF8;
+  --cr: #EDE9E0; --cr-2: #E3DECF;
+  --au: #C4983B; --al: #D9B665; --au-dim: #9E7B30;
+  --au-10: rgba(196,152,59,0.06); --au-20: rgba(196,152,59,0.10);
+  --g3: #C3BFB5; --g4: #9CA3AF; --g5: #6B7280; --g6: #4B5563; --g7: #374151;
   --sf: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sn: 'DM Sans', -apple-system, 'Segoe UI', Arial, sans-serif;
   --mo: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 }
-
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
-
 body {
-  background: var(--iv);
-  color: var(--g7);
-  font-family: var(--sn);
-  font-weight: 400;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 24px 48px;
-  position: relative;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: var(--iv); color: var(--g7);
+  font-family: var(--sn); font-weight: 400; line-height: 1.7;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
-  text-align: center;
-}
-
-/* hairline at top — brand accent */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--au);
-  z-index: 50;
-  transform-origin: left;
-  animation: drawBar 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* paper grain overlay — matches /targeted-support/ */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-/* ─── Hausa pattern backdrop ─── */
-.pattern-bg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-.draw {
-  stroke-dasharray: 500;
-  stroke-dashoffset: 500;
-}
-.d1 { animation: trace 1.8s cubic-bezier(0.4, 0, 0.2, 1) 200ms forwards; }
-.d2 { animation: trace 1.4s cubic-bezier(0.4, 0, 0.2, 1) 800ms forwards; }
-.d3 { animation: trace 1.2s cubic-bezier(0.4, 0, 0.2, 1) 1200ms forwards; }
-.dot { opacity: 0; transform-origin: center; transform: scale(0); }
-.d4 { animation: pop 300ms ease-out 1800ms forwards; }
-.d5 { animation: pop 300ms ease-out 2100ms forwards; }
-@keyframes trace { to { stroke-dashoffset: 0; } }
-@keyframes pop {
-  0% { opacity: 0; transform: scale(0); }
-  70% { opacity: 1; transform: scale(1.3); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-/* ─── layout ─── */
-.stage {
   position: relative;
-  z-index: 1;
-  max-width: 520px;
-  width: 100%;
 }
+/* hairline */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--au); z-index: 50; transform-origin: left;
+  animation: drawBar 700ms cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+/* paper grain — above the weave, the proven compositing order; the watchdog covers weak devices */
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply; }
 
+/* ─── the living weave ─── */
+canvas#weave { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+/* static fallback when JS is off / reduced motion */
+.weave-static { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none; }
+html:not(.js) .weave-static, html.rm .weave-static { display: block; }
+html:not(.js) #weave, html.rm #weave { display: none; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 3; }
+
+/* ─── hero ─── */
+.hero {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; position: relative; z-index: 3; padding: 80px 24px 90px;
+}
+.hero-kicker {
+  font-family: var(--mo); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--au-dim); margin-bottom: 40px;
+  opacity: 0; animation: fadeUp 800ms cubic-bezier(0.2, 0.9, 0.3, 1) 400ms forwards;
+}
+.hero-kicker .sep { color: var(--cr-2); margin: 0 12px; }
 .wordmark {
-  font-family: var(--sf);
-  font-size: clamp(60px, 10vw, 96px);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--ob);
-  line-height: 1;
-  margin-bottom: 30px;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 500ms forwards;
+  font-family: var(--sf); font-size: clamp(64px, 11vw, 118px); font-weight: 500;
+  letter-spacing: 0.14em; padding-left: 0.14em; color: var(--ob); line-height: 1;
+  opacity: 0; animation: fadeUp 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 600ms forwards;
 }
-
-.rule {
-  width: 60px;
-  height: 2px;
-  background: var(--au);
-  margin: 0 auto 30px;
-  transform: scaleX(0);
-  transform-origin: center;
-  animation: drawRule 700ms cubic-bezier(0.4, 0, 0.2, 1) 900ms forwards;
-}
-
+.rule { width: 64px; height: 2px; background: var(--au); margin: 34px auto;
+  transform: scaleX(0); animation: drawRule 700ms cubic-bezier(0.4, 0, 0.2, 1) 1050ms forwards; }
 .tagline {
-  font-family: var(--sf);
-  font-style: italic;
-  font-size: clamp(20px, 2.6vw, 24px);
-  font-weight: 400;
-  color: var(--g5);
-  line-height: 1.45;
-  margin-bottom: 44px;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1100ms forwards;
+  font-family: var(--sf); font-style: italic; font-size: clamp(21px, 2.8vw, 26px);
+  color: var(--g5); line-height: 1.45;
+  opacity: 0; animation: fadeUp 800ms cubic-bezier(0.2, 0.9, 0.3, 1) 1250ms forwards;
 }
-
 .positioning {
-  font-family: var(--sn);
-  font-size: 17px;
-  font-weight: 300;
-  color: var(--g6);
-  line-height: 1.6;
-  max-width: 440px;
-  margin: 0 auto 44px;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1300ms forwards;
+  margin: 40px auto 0; max-width: 560px;
+  font-size: clamp(17px, 2vw, 19px); font-weight: 300; color: var(--g6); line-height: 1.65;
+  opacity: 0; animation: fadeUp 800ms cubic-bezier(0.2, 0.9, 0.3, 1) 1450ms forwards;
 }
+.positioning strong { color: var(--ob); font-weight: 500; }
+.hero-sub {
+  margin: 18px auto 0; max-width: 540px;
+  font-size: 15px; font-weight: 300; color: var(--g5); line-height: 1.7;
+  opacity: 0; animation: fadeUp 800ms cubic-bezier(0.2, 0.9, 0.3, 1) 1650ms forwards;
+}
+.scroll-cue {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  font-family: var(--mo); font-size: 9px; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--g4); opacity: 0; animation: fadeUp 800ms ease 2100ms forwards;
+}
+.scroll-cue::after {
+  content: ''; display: block; width: 1px; height: 44px; margin: 12px auto 0;
+  background: linear-gradient(180deg, var(--au), transparent);
+  animation: cueDrop 2200ms cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-origin: top;
+}
+@keyframes cueDrop { 0% { transform: scaleY(0); opacity: 1; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
+/* ─── shared section furniture ─── */
+section { padding: 110px 0 96px; position: relative; z-index: 3; }
+section + section { border-top: 1px solid var(--cr); }
+.sec-num { font-family: var(--sf); font-style: italic; font-size: 24px; color: var(--au); display: block; margin-bottom: 4px; }
+.sec-label { font-family: var(--mo); font-size: 10px; letter-spacing: 0.28em; color: var(--g5); text-transform: uppercase; display: block; margin-bottom: 26px; }
+h2 { font-family: var(--sf); font-size: clamp(32px, 4.4vw, 50px); font-weight: 500; color: var(--ob);
+  letter-spacing: -0.012em; line-height: 1.12; margin-bottom: 28px; max-width: 660px; }
+h2 em { font-style: italic; color: var(--au); font-weight: 500; }
+.lede { font-size: 17px; font-weight: 300; line-height: 1.75; color: var(--g6); max-width: 600px; margin-bottom: 8px; }
+.lede strong { color: var(--ob); font-weight: 500; }
+
+/* ─── the ledger (four artefacts) ─── */
+.ledger { margin-top: 56px; border-top: 1px solid var(--cr); }
+.entry {
+  display: grid; grid-template-columns: 84px 1fr 1.25fr; gap: 36px;
+  padding: 34px 0 34px 18px; border-bottom: 1px solid var(--cr); position: relative;
+}
+.entry::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: -1px; width: 2px;
+  background: var(--au); transform: scaleY(0); transform-origin: top;
+  transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.entry:hover::before, .entry.inview.lit::before { transform: scaleY(1); }
+.entry-num { font-family: var(--sf); font-style: italic; font-size: 34px; color: var(--au); line-height: 1; padding-top: 2px; }
+.entry-ask .k { font-family: var(--mo); font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--au-dim); display: block; margin-bottom: 10px; }
+.entry-ask .t { font-family: var(--sf); font-size: 21px; font-weight: 500; color: var(--ob); line-height: 1.3; }
+.entry-out { font-size: 15px; line-height: 1.72; color: var(--g7); }
+.entry-out strong { color: var(--ob); font-weight: 500; }
+
+/* ─── the artefact (attestation) ─── */
+.att-caption {
+  text-align: center; font-family: var(--sf); font-style: italic; font-size: 17px;
+  color: var(--g6); margin: 60px auto 22px; max-width: 520px; line-height: 1.5;
+}
+.att-caption .mark { display: block; font-family: var(--mo); font-style: normal; font-size: 9px;
+  letter-spacing: 0.3em; color: var(--au-dim); text-transform: uppercase; margin-bottom: 6px; }
+.attestation {
+  margin: 0 auto; max-width: 780px;
+  background: linear-gradient(160deg, #0B0F15 0%, #0F1419 70%);
+  color: var(--cr); border-radius: 4px; border: 1px solid rgba(196,152,59,0.22);
+  padding: 32px 36px 28px; font-family: var(--mo); font-size: 12px; line-height: 1.65;
+  position: relative; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15,20,25,0.18), 0 2px 8px rgba(15,20,25,0.1);
+  transition: box-shadow 900ms ease;
+}
+.attestation.signed { box-shadow: 0 24px 70px rgba(196,152,59,0.14), 0 2px 8px rgba(15,20,25,0.12); }
+.attestation::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--au) 40%, var(--au) 60%, transparent 100%); }
+.att-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px;
+  margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid rgba(196,152,59,0.18); }
+.att-title { font-family: var(--sf); font-size: 22px; font-weight: 600; color: var(--au); letter-spacing: 0.04em; line-height: 1; }
+.att-title-sub { font-size: 9px; color: var(--g4); letter-spacing: 0.25em; text-transform: uppercase; margin-top: 6px; }
+.att-id { font-size: 9px; color: var(--g4); letter-spacing: 0.15em; text-align: right; text-transform: uppercase; white-space: nowrap; }
+.att-id strong { display: block; color: var(--cr); font-weight: 500; letter-spacing: 0.08em; margin-top: 4px; font-size: 11px; }
+.att-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 44px; }
+.att-label { color: var(--au-dim); font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 8px; }
+.att-val { color: var(--cr); font-size: 12px; line-height: 1.72; min-height: 1em; }
+.att-val.typing::after { content: '▌'; color: var(--au); animation: blink 800ms steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.att-row { display: flex; gap: 10px; align-items: baseline; color: var(--g3); font-size: 11.5px; line-height: 1.75;
+  opacity: 0; transform: translateX(-6px); transition: opacity 500ms ease, transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.att-row.on { opacity: 1; transform: none; }
+.att-row::before { content: '·'; color: var(--au); font-size: 14px; line-height: 1; }
+.att-soft { opacity: 0; transition: opacity 700ms ease; }
+.att-soft.on { opacity: 1; }
+.att-footer { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(196,152,59,0.15);
+  font-size: 9px; color: var(--g5); letter-spacing: 0.15em; display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; text-transform: uppercase; }
+.att-sig { color: var(--au-dim); letter-spacing: 0.1em; text-transform: none; font-size: 10px; }
+html:not(.js) .att-row, html.rm .att-row, html:not(.js) .att-soft, html.rm .att-soft { opacity: 1; transform: none; }
+
+/* ─── where it sits ─── */
+.sits p { font-size: 16.5px; font-weight: 300; line-height: 1.78; color: var(--g7); max-width: 620px; margin-bottom: 20px; }
+.sits p strong { color: var(--ob); font-weight: 500; }
+.note-link {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
+  font-family: var(--mo); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--au-dim); text-decoration: none; border-bottom: 1px dotted var(--au-dim); padding-bottom: 3px;
+  transition: color 200ms, border-color 200ms;
+}
+.note-link:hover { color: var(--au); border-color: var(--au); }
+
+/* ─── write ─── */
+.write { text-align: center; }
+.write h2 { margin-left: auto; margin-right: auto; }
+.write .lede { margin: 0 auto 44px; }
+.cta-row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
 .cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--ob);
-  color: var(--iv);
-  text-decoration: none;
-  font-family: var(--sn);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 16px 32px;
-  border: 1px solid var(--ob);
-  border-radius: 2px;
-  transition: background 0.25s cubic-bezier(0.4,0,0.2,1), border-color 0.25s, color 0.25s, transform 0.2s;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1500ms forwards;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--ob); color: var(--iv); text-decoration: none;
+  font-family: var(--sn); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 16px 32px; border: 1px solid var(--ob); border-radius: 2px;
+  transition: background 250ms cubic-bezier(0.4,0,0.2,1), border-color 250ms, color 250ms, transform 200ms;
 }
-.cta:hover {
-  background: var(--au);
-  border-color: var(--au);
-  color: var(--ob);
-}
+.cta:hover { background: var(--au); border-color: var(--au); color: var(--ob); }
 .cta:active { transform: translateY(1px); }
-.cta-arrow {
-  font-family: var(--sf);
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1;
-  transform: translateX(0);
-  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
-}
+.cta-arrow { font-family: var(--sf); font-style: italic; font-size: 16px; line-height: 1; transition: transform 250ms cubic-bezier(0.4,0,0.2,1); }
 .cta:hover .cta-arrow { transform: translateX(4px); }
+.cta.ghost { background: transparent; color: var(--g6); border-color: var(--cr-2); font-family: var(--mo); font-size: 11px; letter-spacing: 0.18em; }
+.cta.ghost:hover { color: var(--ob); border-color: var(--ob); background: transparent; }
+.write-meta { margin-top: 46px; font-family: var(--mo); font-size: 10px; letter-spacing: 0.28em; color: var(--au-dim); text-transform: uppercase; }
+.write-meta .sep { color: var(--cr-2); margin: 0 10px; }
 
-.meta {
-  margin-top: 44px;
-  font-family: var(--mo);
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  color: var(--au-dim);
-  text-transform: uppercase;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1700ms forwards;
-}
-.meta .sep { color: var(--cr-2); margin: 0 10px; }
+/* ─── footer ─── */
+footer { padding: 60px 0 72px; border-top: 1px solid var(--cr); position: relative; z-index: 3; }
+.foot-stance { font-size: 12.5px; line-height: 1.7; color: var(--g5); max-width: 640px; font-style: italic; margin-bottom: 34px; }
+.foot-links { font-family: var(--mo); font-size: 10px; letter-spacing: 0.22em; color: var(--g5); text-transform: lowercase; }
+.foot-links .foot-mark { color: var(--au-dim); margin: 0 10px; }
+.foot-links a { color: inherit; text-decoration: none; transition: color 200ms; }
+.foot-links a:hover { color: var(--au); }
 
-.meta-artefacts {
-  margin-top: 12px;
-  font-family: var(--mo);
-  font-size: 9.5px;
-  letter-spacing: 0.22em;
-  line-height: 1.9;
-  color: var(--g5);
-  text-transform: uppercase;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1800ms forwards;
-}
-.meta-artefacts .sep { color: var(--au-dim); margin: 0 8px; }
+/* ─── reveals ─── */
+.reveal { opacity: 0; transform: translateY(16px);
+  transition: opacity 900ms cubic-bezier(0.2, 0.9, 0.3, 1), transform 900ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.reveal.inview { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: 90ms; } .reveal[data-delay="2"] { transition-delay: 180ms; }
+.reveal[data-delay="3"] { transition-delay: 270ms; } .reveal[data-delay="4"] { transition-delay: 360ms; }
+html:not(.js) .reveal { opacity: 1; transform: none; }
 
-/* footer */
-.foot {
-  position: fixed;
-  bottom: 24px;
-  left: 0; right: 0;
-  text-align: center;
-  font-family: var(--mo);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: var(--g5);
-  text-transform: lowercase;
-  opacity: 0;
-  animation: fadeUp 700ms cubic-bezier(0.2, 0.9, 0.3, 1) 1900ms forwards;
-  z-index: 1;
-}
-.foot-mark { color: var(--au-dim); }
-.foot a { color: inherit; text-decoration: none; transition: color 200ms; }
-.foot a:hover { color: var(--au); }
-
-/* ─── keyframes ─── */
 @keyframes drawBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes drawRule { to { transform: scaleX(1); } }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* ─── motion preferences ─── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-  }
-  .draw { stroke-dashoffset: 0 !important; }
-  .dot { opacity: 1 !important; transform: scale(1) !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .hero-kicker, .wordmark, .tagline, .positioning, .hero-sub, .scroll-cue, .reveal { opacity: 1 !important; transform: none !important; }
+  .rule { transform: scaleX(1) !important; }
 }
 
 /* ─── responsive ─── */
-@media (max-width: 640px) {
-  body { padding: 48px 20px 60px; }
-  .stage { max-width: 440px; }
-  .wordmark { letter-spacing: 0.12em; margin-bottom: 26px; }
-  .rule { margin-bottom: 26px; }
-  .tagline { margin-bottom: 36px; }
-  .positioning { font-size: 16px; margin-bottom: 36px; }
-  .cta { padding: 14px 26px; font-size: 12px; }
-  .meta { margin-top: 36px; }
-  .meta-artefacts { margin-top: 10px; font-size: 8.5px; letter-spacing: 0.16em; padding: 0 6px; }
-  .foot { bottom: 18px; font-size: 9.5px; }
+@media (max-width: 860px) {
+  section { padding: 78px 0 66px; }
+  .wrap { padding: 0 22px; }
+  .entry { grid-template-columns: 56px 1fr; gap: 16px 20px; padding-left: 14px; }
+  .entry-num { font-size: 27px; }
+  .entry-out { grid-column: 2; }
+  .attestation { padding: 24px 20px 20px; font-size: 11px; }
+  .att-grid { grid-template-columns: 1fr; gap: 18px; }
+  .att-header { flex-direction: column; gap: 10px; }
+  .att-id { text-align: left; }
+  .att-footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .att-sig { word-break: break-all; }
 }
-
-@media (max-width: 400px) {
-  .wordmark { letter-spacing: 0.08em; }
-  .tagline { font-size: 18px; }
-  .positioning { font-size: 15.5px; }
+@media (max-width: 480px) {
+  .hero { padding: 70px 18px 80px; }
+  .positioning { font-size: 16px; }
+  .hero-sub { font-size: 14px; }
+  .cta-row .cta { width: 100%; justify-content: center; }
+  .entry-ask .t { font-size: 19px; }
 }
 </style>
 </head>
 <body>
 
-<svg class="pattern-bg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<canvas id="weave" aria-hidden="true"></canvas>
+<svg class="weave-static" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
   <pattern id="hau" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
-  <path d="M60 10 L110 60 L60 110 L10 60 Z" fill="none" stroke="#C4983B" stroke-width="0.7" class="draw d1"/>
-  <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#C4983B" stroke-width="0.5" class="draw d2"/>
-  <circle cx="60" cy="60" r="16" fill="none" stroke="#C4983B" stroke-width="0.5" class="draw d3"/>
-  <circle cx="60" cy="10" r="2" fill="#C4983B" class="dot d4"/>
-  <circle cx="110" cy="60" r="2" fill="#C4983B" class="dot d4"/>
-  <circle cx="60" cy="110" r="2" fill="#C4983B" class="dot d4"/>
-  <circle cx="10" cy="60" r="2" fill="#C4983B" class="dot d4"/>
-  <circle cx="60" cy="60" r="2.5" fill="#C4983B" class="dot d5"/>
+  <path d="M60 10 L110 60 L60 110 L10 60 Z" fill="none" stroke="#C4983B" stroke-width="0.7"/>
+  <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#C4983B" stroke-width="0.5"/>
+  <circle cx="60" cy="60" r="16" fill="none" stroke="#C4983B" stroke-width="0.5"/>
+  <circle cx="60" cy="10" r="2" fill="#C4983B"/><circle cx="110" cy="60" r="2" fill="#C4983B"/>
+  <circle cx="60" cy="110" r="2" fill="#C4983B"/><circle cx="10" cy="60" r="2" fill="#C4983B"/>
+  <circle cx="60" cy="60" r="2.5" fill="#C4983B"/>
   </pattern>
   </defs>
   <rect width="100%" height="100%" fill="url(#hau)" opacity="0.06"/>
 </svg>
 
-<main class="stage">
-  <div class="wordmark">ABIRU</div>
+<!-- ═════════ HERO ═════════ -->
+<header class="hero">
+  <div class="hero-kicker">PS25/22<span class="sep">·</span>In force since April 2026</div>
+  <h1 class="wordmark">ABIRU</h1>
   <div class="rule" aria-hidden="true"></div>
   <p class="tagline">Those who know the secret.</p>
-  <p class="positioning">A delivery layer for the FCA's Targeted Support permission.</p>
-  <a href="/abiru/targeted-support/" class="cta">
-  <span>Read the note on Targeted Support</span>
-  <span class="cta-arrow" aria-hidden="true">→</span>
-  </a>
-  <div class="meta">
-  PS25/22<span class="sep">·</span>In force since April 2026
-  </div>
-  <div class="meta-artefacts">
-  Segments<span class="sep">·</span>Journeys<span class="sep">·</span>Better-position evidence<span class="sep">·</span>Outcomes MI
-  </div>
-</main>
+  <p class="positioning">A delivery layer for the FCA's <strong>Targeted Support</strong> permission.</p>
+  <p class="hero-sub">Firms design the strategy. Abiru runs it at scale — and produces the evidence the regulator asks for, automatically, every time the system acts.</p>
+  <div class="scroll-cue">The four artefacts</div>
+</header>
 
-<div class="foot">
-  <a href="/abiru/about/">about</a> <span class="foot-mark">§</span> <a href="/abiru/contact/">contact</a> <span class="foot-mark">§</span> <a href="/abiru/privacy/">privacy</a> <span class="foot-mark">§</span> <a href="mailto:hello@abiru.ai">hello@abiru.ai</a>
-</div>
+<!-- ═════════ 01 · THE ASK ═════════ -->
+<section id="artefacts">
+  <div class="wrap">
+  <span class="sec-num reveal">01</span>
+  <span class="sec-label reveal" data-delay="1">The ask</span>
+  <h2 class="reveal" data-delay="2">The Variation of Permission asks every firm for <em>four things</em>.</h2>
+  <p class="lede reveal" data-delay="3">Most firms are producing them separately, by hand, as documents someone has to write and re-write. Abiru produces all four as <strong>machine-generated artefacts</strong> — per suggestion, per customer, per event.</p>
+
+  <div class="ledger">
+    <div class="entry reveal">
+      <div class="entry-num">01</div>
+      <div class="entry-ask"><span class="k">The regulator asks for</span><span class="t">Segment definition &amp; exclusion logic</span></div>
+      <div class="entry-out">The rules each segment is built from, the cohorts included and excluded, and the record of every change to either. <strong>A living document the regulator can query</strong> — not a snapshot taken once and forgotten.</div>
+    </div>
+    <div class="entry reveal" data-delay="1">
+      <div class="entry-num">02</div>
+      <div class="entry-ask"><span class="k">The regulator asks for</span><span class="t">The Targeted Support journey itself</span></div>
+      <div class="entry-out">The specific suggestion, the trigger that surfaces it, the channel, the wording, the fallback if the customer says no. <strong>Versioned and re-playable</strong> against the exact population it reached.</div>
+    </div>
+    <div class="entry reveal" data-delay="2">
+      <div class="entry-num">03</div>
+      <div class="entry-ask"><span class="k">The regulator asks for</span><span class="t">Better-position evidence</span></div>
+      <div class="entry-out">For each individual suggestion: the signals that triggered it, the reasoning, the alternative considered, the expected outcome versus not intervening. <strong>Machine-generated, per customer, per event.</strong></div>
+    </div>
+    <div class="entry reveal" data-delay="3">
+      <div class="entry-num">04</div>
+      <div class="entry-ask"><span class="k">The regulator asks for</span><span class="t">Outcome monitoring &amp; calibration</span></div>
+      <div class="entry-out">What actually happened after a suggestion went out, drift detection when the population changes, and evidence of ongoing calibration. <strong>Outcomes MI a regulator can actually inspect</strong> — continuously.</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ═════════ 02 · THE ARTEFACT ═════════ -->
+<section id="artefact">
+  <div class="wrap">
+  <span class="sec-num reveal">02</span>
+  <span class="sec-label reveal" data-delay="1">The artefact</span>
+  <h2 class="reveal" data-delay="2">Watch one <em>write itself</em>.</h2>
+  <p class="lede reveal" data-delay="3">This is the third of the four — a Better-Position Attestation — composed the way the system composes it: from live signals, signed, timestamped.</p>
+
+  <p class="att-caption reveal"><span class="mark">Illustrative sample</span>Not a real customer record. The shape is the point.</p>
+  <div class="attestation reveal" id="att">
+    <div class="att-header">
+      <div>
+        <div class="att-title">Better-position attestation</div>
+        <div class="att-title-sub">Generated per suggestion · machine-signed</div>
+      </div>
+      <div class="att-id">Reference<strong>AB-2026-07-07-3E1B</strong></div>
+    </div>
+    <div class="att-grid">
+      <div>
+        <div style="margin-bottom:22px">
+          <div class="att-label">Suggestion</div>
+          <div class="att-val" id="att-sugg" data-text="Cash ISA balance £12,400 held 22 months. Surface option to allocate £6,200 to Stocks &amp; Shares ISA at segment default risk profile."></div>
+        </div>
+        <div>
+          <div class="att-label">Trigger signals</div>
+          <div class="att-row">Cash ratio &gt; 60% of liquid wealth</div>
+          <div class="att-row">Tenure in cash ISA &gt; 18 months</div>
+          <div class="att-row">No investment products held</div>
+          <div class="att-row">Segment: cautious accumulator, 35–55</div>
+        </div>
+      </div>
+      <div>
+        <div class="att-soft" style="margin-bottom:22px">
+          <div class="att-label">Counterfactual</div>
+          <div class="att-val">No intervention: expected real yield −2.1% over 12 months (AER below inflation forecast).</div>
+        </div>
+        <div class="att-soft" style="margin-bottom:22px">
+          <div class="att-label">Expected position delta</div>
+          <div class="att-val">+£284 over 12 months, mid-case, post platform fees.</div>
+        </div>
+        <div class="att-soft">
+          <div class="att-label">Consumer Duty links</div>
+          <div class="att-val">PRIN 2A.5 (price &amp; value) · PRIN 2A.9 (consumer support)</div>
+        </div>
+      </div>
+    </div>
+    <div class="att-footer">
+      <span class="att-soft">Attested 2026-07-07T09:12:04Z</span>
+      <span class="att-sig att-soft" id="att-sig" data-text="abiru-attest-v1 · sha256:4f8a…b3c9"></span>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ═════════ 03 · WHERE IT SITS ═════════ -->
+<section id="sits" class="sits">
+  <div class="wrap">
+  <span class="sec-num reveal">03</span>
+  <span class="sec-label reveal" data-delay="1">Where it sits</span>
+  <h2 class="reveal" data-delay="2">A delivery layer, <em>alongside the strategy</em>.</h2>
+  <p class="reveal" data-delay="3">Abiru doesn't write a firm's Targeted Support strategy. Segment design, operating model and governance stay upstream — with the firm and the advisers it already works with.</p>
+  <p class="reveal" data-delay="3">Abiru is the layer underneath. It takes those designs, runs them at scale, and hands back the four artefacts above — so the work ends with running software mapped to the FCA's evidence requirements, not a binder on a shelf.</p>
+  <a class="note-link reveal" data-delay="4" href="/abiru/targeted-support/">Read the four-minute note <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ═════════ 04 · WRITE ═════════ -->
+<section id="write" class="write">
+  <div class="wrap">
+  <span class="sec-num reveal">04</span>
+  <span class="sec-label reveal" data-delay="1">Get in touch</span>
+  <h2 class="reveal" data-delay="2">Working on Targeted Support, from either side?</h2>
+  <p class="lede reveal" data-delay="3">The useful conversation is a short walk-through of where the system sits in an operating model, and what it does with the four artefacts. Twenty minutes, no deck.</p>
+  <div class="cta-row reveal" data-delay="3">
+    <a href="/abiru/targeted-support/" class="cta"><span>Read the note</span><span class="cta-arrow" aria-hidden="true">→</span></a>
+    <a href="mailto:hello@abiru.ai" class="cta ghost">hello@abiru.ai</a>
+  </div>
+  <div class="write-meta reveal" data-delay="4">Segments<span class="sep">·</span>Journeys<span class="sep">·</span>Better-position evidence<span class="sep">·</span>Outcomes MI</div>
+  </div>
+</section>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer>
+  <div class="wrap">
+  <p class="foot-stance">Abiru is infrastructure, not advice. It is a technology layer that authorised firms use to deliver their own Targeted Support permission. Nothing on this page is a regulated financial service, a recommendation, or advice, and the attestation shown is an illustrative sample — not a real customer record.</p>
+  <div class="foot-links">
+    <a href="/abiru/about/">about</a> <span class="foot-mark">§</span> <a href="/abiru/contact/">contact</a> <span class="foot-mark">§</span> <a href="/abiru/privacy/">privacy</a> <span class="foot-mark">§</span> <a href="mailto:hello@abiru.ai">hello@abiru.ai</a>
+  </div>
+  </div>
+</footer>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Abiru","url":"https://abiru.ai/","logo":"https://abiru.ai/og.png","email":"hello@abiru.ai","description":"A delivery layer for the FCA's Targeted Support permission (PS25/22).","founder":{"@type":"Person","name":"Lukman Bello","url":"https://www.linkedin.com/in/lukman-bello/"},"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"}}
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.documentElement.classList.add('rm');
+
+  /* ── reveals ── */
+  try {
+    var reveals = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveals.forEach(function(el){ el.classList.add('inview'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) { e.target.classList.add('inview'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el){ io.observe(el); });
+    }
+  } catch(_) { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('inview'); }); }
+
+  /* ── ledger edge-light on scroll ── */
+  try {
+    if (!reduce && 'IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('lit'); lio.unobserve(e.target); } });
+      }, { threshold: 0.6 });
+      document.querySelectorAll('.entry').forEach(function(el){ lio.observe(el); });
+    }
+  } catch(_){}
+
+  /* ── the living weave ── */
+  try {
+    if (reduce) throw 0;
+    var cv = document.getElementById('weave'), ctx = cv.getContext('2d');
+    var W, H, DPR, knots = [], CELL = 150, t0 = performance.now();
+    var mx = 0, my = 0;
+    addEventListener('pointermove', function(e){
+      mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5);
+    }, { passive: true });
+    function build(){
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.width = Math.floor(innerWidth * DPR); H = cv.height = Math.floor(innerHeight * DPR);
+      cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+      knots = [];
+      var cell = CELL * DPR, cols = Math.ceil(W / cell) + 2, rows = Math.ceil(H / cell) + 2;
+      var cx = W / 2, cy = H / 2, maxD = Math.hypot(cx, cy);
+      for (var i = 0; i < cols; i++) for (var j = 0; j < rows; j++) {
+        var x = (i - 0.5) * cell, y = (j - 0.5) * cell;
+        var d = Math.hypot(x - cx, y - cy) / maxD;
+        knots.push({ x: x, y: y, r: cell * 0.36, delay: 400 + d * 2600, shine: 0 });
+      }
+    }
+    build(); addEventListener('resize', build);
+    function diamond(x, y, r, p){
+      // walk the 4 edges with progress p in [0,1]
+      var pts = [[x, y - r], [x + r, y], [x, y + r], [x - r, y], [x, y - r]];
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      var total = 4, done = p * total;
+      for (var s = 0; s < 4; s++) {
+        if (done <= s) break;
+        var f = Math.min(1, done - s);
+        var a = pts[s], b = pts[s + 1];
+        ctx.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+      }
+      ctx.stroke();
+    }
+    var running = true, last = performance.now();
+    document.addEventListener('visibilitychange', function(){
+      running = !document.hidden;
+      if (running) { last = performance.now(); requestAnimationFrame(frame); }
+    });
+    var shineTimer = 0, wdN = 0, wdSum = 0;
+    function frame(now){
+      if (!running) return;
+      var raw = now - last;
+      var dt = Math.min(raw, 60); last = now;
+      // watchdog: sustained <25fps → retire the loop, show the static weave
+      if (wdN < 12) { wdN++; wdSum += raw;
+        if (wdN === 12 && wdSum / 12 > 40) { running = false; cv.style.display = 'none'; document.documentElement.classList.add('rm'); return; } }
+      var t = now - t0;
+      ctx.clearRect(0, 0, W, H);
+      var ox = mx * 14 * DPR, oy = my * 14 * DPR;
+      // ambient breathing
+      var breathe = 0.82 + 0.18 * Math.sin(t * 0.00045);
+      // occasional re-trace shimmer
+      shineTimer -= dt;
+      if (shineTimer <= 0 && knots.length) {
+        knots[(Math.random() * knots.length) | 0].shine = 1;
+        shineTimer = 500 + Math.random() * 700;
+      }
+      ctx.lineWidth = 1.1 * DPR;
+      for (var k = 0; k < knots.length; k++) {
+        var n = knots[k];
+        var p = Math.max(0, Math.min(1, (t - n.delay) / 1800));
+        if (p <= 0) continue;
+        if (n.shine > 0) n.shine = Math.max(0, n.shine - dt / 2600);
+        var a = (0.14 + n.shine * 0.18) * breathe;
+        var x = n.x + ox, y = n.y + oy;
+        ctx.strokeStyle = 'rgba(196,152,59,' + a + ')';
+        ctx.fillStyle = 'rgba(196,152,59,' + Math.min(0.35, a * 3.2) + ')';
+        diamond(x, y, n.r, p);                                  // outer
+        if (p > 0.45) diamond(x, y, n.r * 0.58, (p - 0.45) / 0.55); // inner
+        if (p > 0.7) {                                          // ring
+          ctx.beginPath(); ctx.arc(x, y, n.r * 0.26, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ((p - 0.7) / 0.3)); ctx.stroke();
+        }
+        if (p >= 1) {                                           // dots
+          var dr = 1.5 * DPR;
+          ctx.beginPath(); ctx.arc(x, y - n.r, dr, 0, 7); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + n.r, y, dr, 0, 7); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y + n.r, dr, 0, 7); ctx.fill();
+          ctx.beginPath(); ctx.arc(x - n.r, y, dr, 0, 7); ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, dr * 1.3, 0, 7); ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  } catch(_) { document.documentElement.classList.add('rm'); }
+
+  /* ── the attestation writes itself ── */
+  try {
+    var att = document.getElementById('att');
+    var sugg = document.getElementById('att-sugg');
+    var sig = document.getElementById('att-sig');
+    var rows = att.querySelectorAll('.att-row');
+    var softs = att.querySelectorAll('.att-soft');
+    function instant(){
+      sugg.textContent = sugg.getAttribute('data-text');
+      sig.textContent = sig.getAttribute('data-text');
+      rows.forEach(function(r){ r.classList.add('on'); });
+      softs.forEach(function(s){ s.classList.add('on'); });
+      att.classList.add('signed');
+    }
+    if (reduce || !('IntersectionObserver' in window)) { instant(); }
+    else {
+      var played = false;
+      function type(el, text, speed, done){
+        var i = 0; el.classList.add('typing');
+        (function tick(){
+          i += 1 + (Math.random() < 0.2 ? 1 : 0);
+          el.textContent = text.slice(0, i);
+          if (i < text.length) setTimeout(tick, speed);
+          else { el.classList.remove('typing'); done && done(); }
+        })();
+      }
+      var aio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (!e.isIntersecting || played) return;
+          played = true; aio.unobserve(att);
+          type(sugg, sugg.getAttribute('data-text'), 14, function(){
+            rows.forEach(function(r, i){ setTimeout(function(){ r.classList.add('on'); }, 160 * i); });
+            setTimeout(function(){
+              softs.forEach(function(s, i){ setTimeout(function(){ s.classList.add('on'); }, 200 * i); });
+              setTimeout(function(){
+                type(sig, sig.getAttribute('data-text'), 10, function(){ att.classList.add('signed'); });
+              }, 700);
+            }, 160 * rows.length + 200);
+          });
+        });
+      }, { threshold: 0.45 });
+      aio.observe(att);
+    }
+  } catch(_){}
+})();
 </script>
 
 </body>
